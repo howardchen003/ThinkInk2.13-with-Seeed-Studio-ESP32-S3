@@ -2,7 +2,6 @@
 #include <SPI.h>
 #include "Adafruit_GFX.h"
 #include "Adafruit_ThinkInk.h"
-#include <Fonts/FreeMonoBoldOblique12pt7b.h>
 #include <Fonts/FreeSerif9pt7b.h>
 
 // ---------------------------------------------------------------------------
@@ -19,27 +18,36 @@
    // no external SRAM chip on the breakout board
 
 ThinkInk_213_Mono_GDEY0213B74 display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BUSY, &SPI);
-void testdrawtext(const char *text, uint16_t color);
+// void testdrawtext(const char *text, uint16_t color);
 
 void setup() {
   Serial.begin(115200);
   while (!Serial) {
-    delay(10);
+    delay(100);
   }
   display.begin(THINKINK_MONO);   //DO NOT REMOVE THIS LINE OTHERWISE IT WILL GET STUCK IN THE WHILE LOOP
-  
   //bootup Display 
   display.clearBuffer();
   display.setTextSize(2);
   display.setCursor((display.width() - 180) / 2, (display.height() - 24) / 2);
   display.setTextColor(EPD_BLACK);
+
+
   display.print("System booting");
   display.display();
 
-  delay(30000);   //boot for 30s to wait for sensor to warm up
+  delay(5000);   //boot for 30s to wait for sensor to warm up
 }
 
 void loop() {
+  
+  float humidity = 37.58;
+  float PM1 = 37.37;
+  float PM25 =  50.50;
+  float PM4 = 67.67;
+  float PM10 = 89.20;
+  float temp = 24.35;
+  int16_t co2 = 1778; 
 
   display.clearBuffer();
   display.setTextSize(1);
@@ -48,12 +56,12 @@ void loop() {
   display.setFont(&FreeSerif9pt7b);
   display.setCursor(0, 14);
 
-  display.print(
-      "PM1: 27.85           20.89 :PM2.5\n"    // yes this is a terrible implementation. no i am no changing it for now
-      "PM4: 11.11            45.57 :PM10\n"
-      "Humidity: 89.45%\n"
-      "Temp: 40 C\n"
-      "Badass trigger, badass witha  gun");
+  display.printf(
+      "PM1: %5.2f           %5.2f :PM2.5\n"    // yes this is a terrible implementation. no i am no changing it for now
+      "PM4: %5.2f            %5.2f :PM10\n"
+      "Humidity: %5.2f     %5.2f C :Temp\n"
+      "CO2: %d ppm",
+      PM1, PM25, PM4, PM10, humidity, temp, co2);
 
   display.display();
 
@@ -63,15 +71,15 @@ void loop() {
 
 }
 
-void testdrawtext(const char *text, uint16_t color) {
-  // Custom GFX fonts position text by baseline, not top-left corner,
-  // so the cursor needs to start below the font's ascent or the
-  // first line's ascenders get clipped off the top of the panel.
-  display.setCursor(0, 14);
-  display.setTextColor(color);
-  display.setTextWrap(true);
-  display.print(text);
-}
+// void testdrawtext(const char *text, uint16_t color) {
+//   // Custom GFX fonts position text by baseline, not top-left corner,
+//   // so the cursor needs to start below the font's ascent or the
+//   // first line's ascenders get clipped off the top of the panel.
+//   display.setCursor(0, 14);
+//   display.setTextColor(color);
+//   display.setTextWrap(true);
+//   display.print(text);
+// }
 
 
 
