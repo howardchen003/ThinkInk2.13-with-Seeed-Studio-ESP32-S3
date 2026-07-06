@@ -22,9 +22,9 @@ ThinkInk_213_Mono_GDEY0213B74 display(EPD_DC, EPD_RESET, EPD_CS, SRAM_CS, EPD_BU
 
 void setup() {
   Serial.begin(115200);
-  while (!Serial) {
-    delay(100);
-  }
+  // while (!Serial) {
+  //   delay(100);
+  // }
   display.begin(THINKINK_MONO);   //DO NOT REMOVE THIS LINE OTHERWISE IT WILL GET STUCK IN THE WHILE LOOP
   //bootup Display 
   display.clearBuffer();
